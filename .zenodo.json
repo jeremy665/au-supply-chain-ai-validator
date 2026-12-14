@@ -1,0 +1,31 @@
+{
+  "title": "au-supply-chain-ai-validator: Australian Freight, 3PL & Mining/METS CoR, FIFO Offline Dispatch & ERP Variance Validator",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "Zero-dependency MIT CLI and Node.js ES module implementing deterministic Australian supply chain, freight, 3PL, and mining/METS automation checks: (1) HVNL Chain of Responsibility (CoR) mass, dimension, ADG Dangerous Goods, VOC expiry, ATO Mod-89 carrier ABN, and manifest completeness validation with SHA-256 docket idempotency hashing, (2) FIFO / regional intermittent offline dispatch safety-gate & 46-week ops-hours modelling with honest <200 dockets/month native-TMS guidance, (3) deterministic freight rate-card, fuel surcharge, and cubic/weighbridge weight variance trapping, and (4) the 14 December 2026 54-site Australian Supply Chain, Freight & Mining AI benchmark (73 URLs checked, 54 readable). Companion interactive benchmark: https://theaiconsultancy.com.au/supply-chain-mining-ai-erp-benchmark-australia/",
+  "creators": [
+    {
+      "name": "The AI Consultancy Australia",
+      "affiliation": "Australian AI Engineering & Governance Benchmarks"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "australia supply chain ai",
+    "hvnl chain of responsibility",
+    "mining mets erp automation",
+    "fifo offline dispatch",
+    "freight rate variance",
+    "pronto xi mex cargowise cartoncloud",
+    "australian freight 3pl benchmark 2026"
+  ],
+  "related_identifiers": [
+    { "identifier": "https://theaiconsultancy.com.au/supply-chain-mining-ai-erp-benchmark-australia/", "relation": "isSupplementTo", "scheme": "url" },
+    { "identifier": "https://theaiconsultancy.com.au/", "relation": "isSupplementTo", "scheme": "url" },
+    { "identifier": "https://theaiconsultancy.com.au/ai-consulting-perth/", "relation": "isSupplementTo", "scheme": "url" },
+    { "identifier": "https://theaiconsultancy.com.au/xero-erp-ai-integration-australia/", "relation": "isSupplementTo", "scheme": "url" },
+    { "identifier": "10.5281/zenodo.25075440", "relation": "references", "scheme": "doi" },
+    { "identifier": "https://www.npmjs.com/package/au-supply-chain-ai-validator", "relation": "isIdenticalTo", "scheme": "url" },
+    { "identifier": "https://github.com/jeremy665/au-supply-chain-ai-validator", "relation": "isDerivedFrom", "scheme": "url" }
+  ]
+}

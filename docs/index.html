@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>au-supply-chain-ai-validator: Australian Freight, 3PL &amp; Mining/METS CoR &amp; FIFO ERP Validator</title>
+<meta name="description" content="Zero-dependency MIT CLI and ES module for Australian Freight, 3PL and Mining/METS HVNL Chain of Responsibility (CoR) mass/dimension/manifest validation, FIFO offline dispatch safety gates, deterministic rate/weight variance checks, and the 14 December 2026 54-org Australian study.">
+<link rel="canonical" href="https://jeremy665.github.io/au-supply-chain-ai-validator/">
+<style>
+  :root{--bg:#F7F5F0;--card:#FFF;--ink:#131615;--muted:#4B524F;--accent:#0F4C3A;--warn:#B44C1E;--info:#1D4ED8;--line:#DDD7CA}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:40px 22px 68px}
+  .kicker{font:600 12px/1.2 ui-monospace,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin:0 0 10px}
+  h1{margin:0 0 14px;font-size:32px;line-height:1.15;letter-spacing:-0.02em}
+  .lead{margin:0 0 24px;color:var(--muted);font-size:17px;max-width:76ch}
+  .card{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:22px 24px;margin-bottom:20px}
+  h2{margin:0 0 12px;font-size:20px}
+  pre{background:#181C1A;color:#F3F5F4;padding:14px 16px;border-radius:6px;overflow:auto;font:13.5px/1.5 ui-monospace,monospace;white-space:pre-wrap}
+  a{color:var(--accent);font-weight:600}
+  ul{margin:0;padding-left:20px;display:grid;gap:8px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line)}
+  th{font:600 11.5px/1.3 ui-monospace,monospace;text-transform:uppercase;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+  label{display:block;font:600 12px/1.3 ui-monospace,monospace;color:var(--muted);margin-bottom:4px}
+  input,select{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:4px;font:14px/1.35 system-ui,sans-serif;background:#FFF}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px;margin:10px 0 14px}
+  .checks label{display:flex;align-items:flex-start;gap:8px;font:13.5px/1.4 system-ui,sans-serif;color:var(--ink);margin:0;cursor:pointer}
+  .checks input{width:auto;margin-top:3px}
+  .out{background:#F2EFE8;border-left:4px solid var(--accent);padding:12px 14px;border-radius:4px;font:14px/1.5 ui-monospace,monospace;margin-bottom:12px}
+  .out.high{border-left-color:var(--warn);background:#FDF3EE}
+  .out.native{border-left-color:var(--info);background:#EFF6FF}
+  .draft{background:#FAF9F6;border:1px solid var(--line);padding:12px 14px;border-radius:4px;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap}
+  .tbl-wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">MIT OPEN SOURCE · ZERO RUNTIME DEPENDENCIES · PRONTO XI · MEX · CARGOWISE · CARTONCLOUD · CIN7</p>
+  <h1>au-supply-chain-ai-validator</h1>
+  <p class="lead">Zero-dependency CLI and ES module for deterministic Australian Freight, 3PL, and Mining/METS automation validation: <strong>HVNL Chain of Responsibility (CoR)</strong> mass/dimension/ADG manifest checks, <strong>FIFO offline dispatch safety gates</strong>, <strong>46-week ops hours &amp; rate/weight variance modelling</strong>, and the 54-org 14 December 2026 study published at <a href="https://theaiconsultancy.com.au/supply-chain-mining-ai-erp-benchmark-australia/" target="_blank" rel="noopener noreferrer">theaiconsultancy.com.au</a>.</p>
+
+  <section class="card">
+    <h2>Live browser quick checker: FIFO / regional dispatch safety &amp; ERP readiness</h2>
+    <div class="grid">
+      <div>
+        <label for="sector">Australian Operating Sector</label>
+        <select id="sector">
+          <option value="mining_mets">WA / QLD Mining &amp; METS Contractor</option>
+          <option value="freight_3pl">East Coast Freight, Transport &amp; 3PL Operator</option>
+          <option value="distribution_wms">Multi-Branch Industrial &amp; Wholesale Distribution</option>
+          <option value="agribusiness">Regional Agribusiness, Grain &amp; Bulk Haulage</option>
+        </select>
+      </div>
+      <div>
+        <label for="stack">Core ERP / TMS / WMS Stack</label>
+        <select id="stack">
+          <option value="pronto_mex">Pronto Xi / MEX Maintenance</option>
+          <option value="cargowise_tms">CargoWise / CartonCloud / MachShip</option>
+          <option value="netsuite_cin7">NetSuite / Cin7 / Unleashed</option>
+          <option value="sap_enterprise">SAP S/4HANA / Enterprise ERP</option>
+          <option value="spreadsheets_email">Spreadsheets &amp; Shared Dispatch Inbox</option>
+        </select>
+      </div>
+      <div>
+        <label for="conn">Field Connectivity Profile</label>
+        <select id="conn">
+          <option value="regional_intermittent_fifo">Regional / Pilbara / FIFO Intermittent</option>
+          <option value="metro_always_on">Metro / Depot Always-On Broadband</option>
+        </select>
+      </div>
+      <div>
+        <label for="dockets">Monthly Dockets / PODs / WOs</label>
+        <input id="dockets" type="number" min="20" max="15000" step="20" value="680">
+      </div>
+      <div>
+        <label for="exRate">Exception Rate (%)</label>
+        <input id="exRate" type="number" min="1" max="50" step="1" value="14">
+      </div>
+      <div>
+        <label for="opsRate">Loaded Ops Rate (AUD / hr)</label>
+        <input id="opsRate" type="number" min="45" max="220" step="2" value="98">
+      </div>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="c-rate" checked> Deterministic rate-card, SKU &amp; tonnage math (zero LLM arithmetic)</label>
+      <label><input type="checkbox" id="c-offline" checked> Offline-tolerant idempotent retry queue (zero dropped/duplicate FIFO tickets)</label>
+      <label><input type="checkbox" id="c-trace" checked> Verbatim source-clause &amp; WHS/QA traceability on tenders and WOs</label>
+      <label><input type="checkbox" id="c-cor" checked> HVNL Chain of Responsibility (CoR), VOC tickets, mass-limit &amp; ADG gate</label>
+      <label><input type="checkbox" id="c-signoff" checked> Mandatory human dispatch or maintenance supervisor sign-off</label>
+    </div>
+    <div id="verdict-out" class="out">SAFE PILOT WITH CO-R &amp; VARIANCE GATE</div>
+    <div id="detail-out" class="draft"></div>
+    <p style="margin:12px 0 0;font-size:14px;color:var(--muted)">For full Supply Chain &amp; METS AI Guardrail Specs, 7-control CoR CSV Checklists (SC-01 to SC-07), and all 54 audited Australian freight, mining, and ERP sites, open <a href="https://theaiconsultancy.com.au/supply-chain-mining-ai-erp-benchmark-australia/" target="_blank" rel="noopener noreferrer">the full Australian Supply Chain &amp; Mining AI ERP Benchmark</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Live deterministic HVNL CoR mass, dimension &amp; carrier ABN gate</h2>
+    <div class="grid">
+      <div>
+        <label for="abn-in">Carrier 11-Digit ABN</label>
+        <input id="abn-in" type="text" value="51 824 753 556">
+      </div>
+      <div>
+        <label for="gross-kg">Declared Gross Mass (kg)</label>
+        <input id="gross-kg" type="number" min="100" max="120000" step="100" value="41200">
+      </div>
+      <div>
+        <label for="limit-kg">HVNL Legal Mass Limit (kg)</label>
+        <input id="limit-kg" type="number" min="1000" max="120000" step="500" value="42500">
+      </div>
+      <div>
+        <label for="width-m">Load Width (m, limit 2.5m)</label>
+        <input id="width-m" type="number" min="0.5" max="6" step="0.05" value="2.45">
+      </div>
+    </div>
+    <div id="cor-out" class="draft"></div>
+  </section>
+
+  <section class="card">
+    <h2>Run immediately with npx</h2>
+    <pre>npx au-supply-chain-ai-validator --preset wa_mining_mets_pronto
+npx au-supply-chain-ai-validator --preset east_coast_freight_3pl --spec &gt; cor-guardrails.txt
+npx au-supply-chain-ai-validator --preset wa_mining_mets_pronto --csv &gt; cor-checklist.csv
+npx au-supply-chain-ai-validator --check-cor --consignment-id CON-2026-041 --origin "Welshpool WA" --destination "Karratha WA" --consignor "Pilbara Industrial" --abn "51 824 753 556" --gross-kg 41200 --width-m 2.45 --height-m 4.2 --length-m 18.8 --voc-expiry 2027-06-30 --fatigue-confirmed
+npx au-supply-chain-ai-validator --study --json</pre>
+    <p>CLI exits with status code <code>2</code> on <strong>HIGH SAFETY / DISPATCH RISK</strong>, CoR manifest block, or freight rate/weight quarantine.</p>
+  </section>
+
+  <section class="card">
+    <h2>14 December 2026 Australian Supply Chain &amp; Mining Study (54 readable sites)</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Segment</th><th>Readable</th><th>AI / Auto</th><th>EDI / ERP</th><th>CoR / Safety</th><th>Remote / POD</th><th>AU Cyber / ISO</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>AU Freight, 3PL &amp; Transport</td><td>17 (23)</td><td>6% (1)</td><td>0% (0)</td><td>6% (1)</td><td>35% (6)</td><td>0% (0)</td></tr>
+          <tr><td>AU Mining &amp; METS Contractors</td><td>19 (28)</td><td>0% (0)</td><td>0% (0)</td><td>11% (2)</td><td>26% (5)</td><td>0% (0)</td></tr>
+          <tr><td>AU ERP, WMS &amp; Mine-Tech Software</td><td>18 (22)</td><td>72% (13)</td><td>44% (8)</td><td>28% (5)</td><td>33% (6)</td><td>17% (3)</td></tr>
+          <tr><td><strong>Combined Sample (73 checked)</strong></td><td><strong>54 (73)</strong></td><td><strong>26% (14)</strong></td><td><strong>15% (8)</strong></td><td><strong>15% (8)</strong></td><td><strong>31% (17)</strong></td><td><strong>6% (3)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Links and Mirrors</h2>
+    <ul>
+      <li>Full interactive benchmark &amp; 14 Dec 2026 54-org study: <a href="https://theaiconsultancy.com.au/supply-chain-mining-ai-erp-benchmark-australia/" target="_blank" rel="noopener noreferrer">Australian Supply Chain, Freight &amp; Mining AI ERP Benchmark</a></li>
+      <li>Perth, WA &amp; Pilbara Mining Services AI Consulting: <a href="https://theaiconsultancy.com.au/ai-consulting-perth/" target="_blank" rel="noopener noreferrer">AI Consulting Perth &amp; Western Australia</a></li>
+      <li>Melbourne &amp; VIC 3PL and Manufacturing AI Consulting: <a href="https://theaiconsultancy.com.au/ai-consulting-melbourne/" target="_blank" rel="noopener noreferrer">AI Consulting Melbourne &amp; Victoria</a></li>
+      <li>Australian Xero &amp; ERP AI Integration Guardrails: <a href="https://theaiconsultancy.com.au/xero-erp-ai-integration-australia/" target="_blank" rel="noopener noreferrer">Xero &amp; ERP AI Integration Australia</a></li>
+      <li>Publisher &amp; Australian AI Consultancy hub: <a href="https://theaiconsultancy.com.au/" target="_blank" rel="noopener noreferrer">theaiconsultancy.com.au</a></li>
+      <li>GitHub repository &amp; npm package: <a href="https://github.com/jeremy665/au-supply-chain-ai-validator" target="_blank" rel="noopener noreferrer">github.com/jeremy665/au-supply-chain-ai-validator</a> | <a href="https://www.npmjs.com/package/au-supply-chain-ai-validator" target="_blank" rel="noopener noreferrer">npmjs.com/package/au-supply-chain-ai-validator</a></li>
+    </ul>
+  </section>
+</main>
+<script>
+(function(){
+  var el=function(id){return document.getElementById(id);};
+  var SEC={
+    mining_mets:{label:'WA / QLD Mining & METS Contractor',r:11,e:28,val:4200,leak:0.028},
+    freight_3pl:{label:'East Coast Freight, Transport & 3PL Operator',r:6,e:18,val:1450,leak:0.03},
+    distribution_wms:{label:'Multi-Branch Industrial & Wholesale Distribution',r:7,e:20,val:2800,leak:0.025},
+    agribusiness:{label:'Regional Agribusiness, Grain & Bulk Haulage',r:9,e:22,val:3600,leak:0.025}
+  };
+  var STK={
+    pronto_mex:{label:'Pronto Xi / MEX Maintenance',cap:0.52},
+    cargowise_tms:{label:'CargoWise / CartonCloud / MachShip',cap:0.55},
+    netsuite_cin7:{label:'NetSuite / Cin7 / Unleashed',cap:0.55},
+    sap_enterprise:{label:'SAP S/4HANA / Enterprise ERP',cap:0.48},
+    spreadsheets_email:{label:'Spreadsheets & Shared Dispatch Inbox',cap:0.40}
+  };
+  function clamp(v,min,max,fb){var n=Number(v);return isFinite(n)?Math.max(min,Math.min(max,n)):fb;}
+  function fmtAud(n){return 'A$'+Math.round(n).toLocaleString('en-AU');}
+  function checkAbn(raw){
+    var d=String(raw||'').replace(/\D/g,'');
+    if(d.length!==11) return {valid:false,msg:'Expected 11 digits (found '+d.length+')'};
+    var w=[10,1,3,5,7,9,11,13,15,17,19],sum=0;
+    for(var i=0;i<11;i++){sum+=(Number(d[i])-(i===0?1:0))*w[i];}
+    var rem=sum%89;
+    return {valid:rem===0,formatted:d.slice(0,2)+' '+d.slice(2,5)+' '+d.slice(5,8)+' '+d.slice(8,11),msg:rem===0?'VALID ATO Modulus-89 checksum':'FAILED ATO Modulus-89 checksum (remainder '+rem+')'};
+  }
+  function runCheck(){
+    var sId=el('sector').value,stId=el('stack').value,conn=el('conn').value;
+    var sec=SEC[sId]||SEC.mining_mets,st=STK[stId]||STK.pronto_mex;
+    var vol=Math.round(clamp(el('dockets').value,20,15000,680));
+    var ex=Math.round(clamp(el('exRate').value,1,50,14)*10)/10;
+    var hr=Math.round(clamp(el('opsRate').value,45,220,98));
+    var c={rate:el('c-rate').checked,off:el('c-offline').checked,tr:el('c-trace').checked,cor:el('c-cor').checked,so:el('c-signoff').checked};
+    var passed=(c.rate?1:0)+(c.off?1:0)+(c.tr?1:0)+(c.cor?1:0)+(c.so?1:0);
+    var wk=vol/4.3333,exShare=ex/100;
+    var hrs=Math.round(((wk*((1-exShare)*sec.r+exShare*sec.e))/60)*st.cap*46);
+    var capVal=Math.round(hrs*hr);
+    var exDockets=Math.round(wk*46*exShare);
+    var leak=Math.round(exDockets*sec.val*sec.leak);
+    var isNative=vol<200,isOffline=conn==='regional_intermittent_fifo';
+    var fail=!c.so||!c.cor||!c.rate||(isOffline&&!c.off)||stId==='spreadsheets_email'||passed<4;
+    var sev='safe',verdict='SAFE PILOT WITH CO-R & VARIANCE GATE';
+    if(isNative){sev='native';verdict='USE NATIVE TMS / WMS FIRST';}
+    else if(fail){sev='high';verdict='HIGH SAFETY / DISPATCH RISK';}
+    var out=el('verdict-out');
+    out.className='out'+(sev==='high'?' high':sev==='native'?' native':'');
+    out.textContent='['+verdict+'] Controls: '+passed+'/5 | Ops Hrs: '+hrs+' hrs/yr ('+fmtAud(capVal)+'/yr) | Variance Risk: '+fmtAud(leak)+'/yr';
+    var offMsg=isOffline?(c.off?'PASS: Offline store-and-forward idempotent retry queue protects FIFO syncs.':'FAIL: Intermittent regional/FIFO link without idempotent retry queue blocks cutover.'):'Metro always-on link (add docket-hash deduplication before regional rollout).';
+    el('detail-out').textContent='Sector: '+sec.label+' | Stack: '+st.label+'\nOffline / FIFO Resilience: '+offMsg+'\nException Dockets: '+exDockets+'/yr ('+ex+'% of '+vol+'/mo)\n\nOperational engineering helper only, not formal legal, HVNL CoR, or WHS advice.';
+    runCor();
+  }
+  function runCor(){
+    var abn=checkAbn(el('abn-in').value);
+    var g=clamp(el('gross-kg').value,100,120000,41200);
+    var lim=clamp(el('limit-kg').value,1000,120000,42500);
+    var w=clamp(el('width-m').value,0.5,6,2.45);
+    var blocks=[];
+    if(!abn.valid) blocks.push('Carrier ABN invalid ('+abn.msg+')');
+    if(g>lim) blocks.push('HVNL mass breach: '+g+' kg exceeds '+lim+' kg limit by '+(g-lim)+' kg');
+    if(w>2.5) blocks.push('HVNL width breach: '+w+'m exceeds 2.5m general access envelope without oversize permit');
+    var action=blocks.length?'BLOCK_COR_DISPATCH_HOLD':'RELEASE_DRAFT_TO_SUPERVISOR';
+    el('cor-out').textContent='CoR Gate Action: '+action+'\nCarrier ABN: '+(abn.valid?abn.formatted+' ('+abn.msg+')':abn.msg)+'\nMass Utilization: '+((g/lim)*100).toFixed(1)+'% ('+g+' kg / '+lim+' kg) | Width: '+w+'m / 2.5m'+(blocks.length?'\nBlocks:\n- '+blocks.join('\n- '):'\nAll checked HVNL mass, width, and carrier ABN limits passed.');
+  }
+  ['sector','stack','conn','dockets','exRate','opsRate','c-rate','c-offline','c-trace','c-cor','c-signoff'].forEach(function(id){
+    el(id).addEventListener('change',runCheck);
+    el(id).addEventListener('input',runCheck);
+  });
+  ['abn-in','gross-kg','limit-kg','width-m'].forEach(function(id){
+    el(id).addEventListener('input',runCor);
+  });
+  runCheck();
+})();
+</script>
+</body>
+</html>

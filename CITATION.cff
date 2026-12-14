@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "au-supply-chain-ai-validator: Deterministic Australian Freight, 3PL & Mining/METS CoR, Offline FIFO & ERP Variance Validator"
+message: "If you use au-supply-chain-ai-validator or its embedded December 2026 54-organisation Australian Supply Chain & Mining AI benchmark, please cite this software package."
+type: software
+version: "1.0.0"
+date-released: "2026-12-14"
+license: MIT
+authors:
+  - name: "The AI Consultancy Australia"
+    website: "https://theaiconsultancy.com.au/"
+repository-code: "https://github.com/jeremy665/au-supply-chain-ai-validator"
+url: "https://theaiconsultancy.com.au/supply-chain-mining-ai-erp-benchmark-australia/"
+keywords:
+  - australia
+  - supply-chain-ai
+  - chain-of-responsibility
+  - hvnl
+  - freight-3pl
+  - mining-mets
+  - fifo-offline-dispatch
+  - erp-integration
+  - dangerous-goods-adg

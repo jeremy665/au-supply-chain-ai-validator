@@ -1,0 +1,67 @@
+{
+  "name": "au-supply-chain-ai-validator",
+  "version": "1.0.0",
+  "description": "Zero-dependency MIT CLI and ES module for Australian Freight, 3PL & Mining/METS AI ERP readiness, HVNL Chain of Responsibility (CoR) mass/dimension/manifest & ADG Dangerous Goods validation, FIFO offline idempotent dispatch safety gates, deterministic rate/weight variance trapping, and the 14 December 2026 54-org Australian study.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "au-supply-chain-ai-validator": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "README.md",
+    "LICENSE",
+    "CITATION.cff"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/index.test.mjs"
+  },
+  "keywords": [
+    "australia",
+    "supply-chain",
+    "freight",
+    "3pl",
+    "mining",
+    "mets",
+    "hvnl",
+    "chain-of-responsibility",
+    "dangerous-goods",
+    "erp",
+    "wms",
+    "tms",
+    "pronto-xi",
+    "cargowise",
+    "cartoncloud",
+    "cin7",
+    "netsuite",
+    "fifo",
+    "abn-validator",
+    "cli"
+  ],
+  "author": {
+    "name": "The AI Consultancy Australia",
+    "url": "https://theaiconsultancy.com.au/"
+  },
+  "license": "MIT",
+  "homepage": "https://theaiconsultancy.com.au/supply-chain-mining-ai-erp-benchmark-australia/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremy665/au-supply-chain-ai-validator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jeremy665/au-supply-chain-ai-validator/issues"
+  },
+  "dependencies": {}
+}
